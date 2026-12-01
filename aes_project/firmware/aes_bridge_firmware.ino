@@ -39,8 +39,8 @@
  * CONFIGURATION – EDIT THESE
  * ========================================================================== */
 
-#define AP_SSID         "PicoAES"          // network name the Pico creates
-#define AP_PASSWORD     "ChangeMe3216"     // at least 8 characters - change it
+#define AP_SSID         "AESNetwork"        // network name the Pico creates
+#define AP_PASSWORD     "AES123456"   // at least 8 characters - change it
 #define TCP_PORT        8080
 
 #define UART_TX_PIN     0       // Pico GPIO0  -> FPGA UART RX
@@ -50,6 +50,8 @@
 #define LED_DELAY_MS    500
 #define MAX_PLAINTEXT   255     // FPGA buffers 256 bytes of ciphertext
 #define MAX_PADDED      256     // MAX_PLAINTEXT + PKCS#7 padding
+
+typedef struct Message Message;
 
 /* Predefined 128-bit AES key – MUST match FPGA Verilog key byte-for-byte */
 static const uint8_t AES_KEY[16] = {
@@ -307,12 +309,12 @@ static void send_uart_frame(const uint8_t iv[16],
  * Thread-safe: shared static buffers are protected by encrypt_mutex.
  * ========================================================================== */
 
-typedef struct {
+struct Message {
     uint8_t iv[16];
     uint8_t ct[MAX_PADDED];
     size_t  ct_len;
     size_t  pt_len;
-} Message;
+};
 
 static Message  pending;               // encrypted, waiting for SEND_PENDING
 static bool     pending_valid = false;
