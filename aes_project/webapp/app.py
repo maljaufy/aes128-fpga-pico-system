@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One-page web UI for the Pico 2 W AES-128-CBC bridge (EECS 3216).
 
-    1. Connect this computer to the Pico's Wi-Fi network (default: PicoAES).
+    1. Connect this computer to the Pico's Wi-Fi network (default: AESNetwork).
     2. python app.py                   then open http://127.0.0.1:5000
 
 Python 3.8+ standard library only. This program holds no AES key and does no
@@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 MAX_PLAINTEXT = 255          # must match the firmware
 PICO_PORT = 8080             # TCP_PORT in the firmware
 PICO_IP = "192.168.42.1"     # the Pico's address on its own network
-PICO_SSID = "PicoAES"        # AP_SSID in the firmware
+PICO_SSID = "AESNetwork"        # AP_SSID in the firmware
 TIMEOUT_S = 6
 
 pico_lock = threading.Lock()  # the Pico serves one client at a time
