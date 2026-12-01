@@ -19,7 +19,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 MAX_PLAINTEXT = 255          # must match the firmware
 PICO_PORT = 8080             # TCP_PORT in the firmware
-PICO_IP = "192.168.42.1"     # the Pico's address on its own network
+PICO_IP = "192.168.4.1"     # the Pico's address on its own network
 PICO_SSID = "AESNetwork"        # AP_SSID in the firmware
 TIMEOUT_S = 6
 
